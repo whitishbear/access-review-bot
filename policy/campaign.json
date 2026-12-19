@@ -1,0 +1,18 @@
+{
+  "_about": "How a review campaign runs. Days are calendar days.",
+  "durationDays": 14,
+  "reminderEveryDays": 3,
+  "escalateAfterDays": 10,
+  "onNoResponse": "revoke",
+  "commentRequiredFor": ["revoke", "keep-high-risk"],
+  "accountReviewer": "erin.walsh",
+  "fallbackReviewers": ["thomas.wood", "carol.nguyen", "paul.ng"],
+  "scopeDomain": "gilbertobi.com",
+  "exclusions": [
+    {
+      "source": "keycloak",
+      "username": "example.break-glass",
+      "reason": "Example: an emergency admin account, reviewed by hand. Replace or remove."
+    }
+  ]
+}

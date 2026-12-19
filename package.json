@@ -1,0 +1,34 @@
+{
+  "name": "access-review-bot",
+  "version": "1.0.0",
+  "description": "Periodic access reviews for the Northwind lab: evidence from Keycloak, Okta and Entra ID, manager and owner sign-off, closed-loop revokes",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/web/server.js",
+    "dev": "node --env-file=.env --disable-warning=ExperimentalWarning --watch src/web/server.js",
+    "collect": "node --env-file=.env --disable-warning=ExperimentalWarning src/cli.js collect",
+    "findings": "node --env-file=.env --disable-warning=ExperimentalWarning src/cli.js findings",
+    "campaign:start": "node --env-file=.env --disable-warning=ExperimentalWarning src/cli.js start",
+    "campaign:status": "node --env-file=.env --disable-warning=ExperimentalWarning src/cli.js status",
+    "campaign:remind": "node --env-file=.env --disable-warning=ExperimentalWarning src/cli.js remind",
+    "campaign:close": "node --env-file=.env --disable-warning=ExperimentalWarning src/cli.js close",
+    "campaign:apply": "node --env-file=.env --disable-warning=ExperimentalWarning src/cli.js apply",
+    "report": "node --env-file=.env --disable-warning=ExperimentalWarning src/cli.js report",
+    "verify-log": "node --env-file=.env --disable-warning=ExperimentalWarning src/cli.js verify-log",
+    "demo:drift": "node --env-file=.env scripts/demo-drift.js",
+    "test": "node --test --disable-warning=ExperimentalWarning",
+    "demo:keep-unflagged": "node --env-file=.env --disable-warning=ExperimentalWarning scripts/demo-answer.js",
+    "demo:tamper": "node --env-file=.env --disable-warning=ExperimentalWarning scripts/demo-tamper.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "nodemailer": "^10.6.7",
+    "openid-client": "^6.9.1"
+  }
+}

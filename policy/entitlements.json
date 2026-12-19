@@ -1,0 +1,34 @@
+{
+  "_about": "What can be reviewed, who owns it and how risky it is. Birthright access (what every employee of a department gets from HR) is never put in front of a reviewer.",
+  "departments": {
+    "epd": "EPD",
+    "marketing": "Marketing",
+    "customer": "Customer Team",
+    "ga": "G&A",
+    "sales": "Sales"
+  },
+  "birthrightRoles": ["employee"],
+  "roles": {
+    "manager": {
+      "description": "Sees and approves their team's requests (expenses, time off).",
+      "privileged": false,
+      "owner": "paul.ng"
+    },
+    "hr-admin": {
+      "description": "Changes employee records: hires, moves, leavers.",
+      "privileged": true,
+      "owner": "paul.ng"
+    },
+    "it-admin": {
+      "description": "Administers accounts and access in Keycloak, Okta and Entra ID.",
+      "privileged": true,
+      "owner": "erin.walsh"
+    },
+    "finance-approver": {
+      "description": "Approves expenses over the manager limit and releases payments.",
+      "privileged": true,
+      "owner": "thomas.wood"
+    }
+  },
+  "unknownRoleOwner": "erin.walsh"
+}

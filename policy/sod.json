@@ -1,0 +1,17 @@
+{
+  "_about": "Separation of duties: pairs of roles one person must not hold together, in any identity provider.",
+  "conflicts": [
+    {
+      "roles": ["it-admin", "finance-approver"],
+      "why": "Could create an account for someone and then approve payments to them."
+    },
+    {
+      "roles": ["hr-admin", "it-admin"],
+      "why": "Could hire a fake employee and give that account access."
+    },
+    {
+      "roles": ["hr-admin", "finance-approver"],
+      "why": "Could add a ghost employee and approve their pay."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# The review page and the hourly reminders, in Docker. The CLI (campaign
+# start, close, apply) runs in the same container:
+#   docker compose exec review node src/cli.js status
+services:
+  review:
+    build: .
+    container_name: access-review
+    env_file: .env
+    environment:
+      HR_CSV: /hr/employees.csv
+    volumes:
+      - review-data:/data
+      - ${LAB_PATH:-../iam-lab}/hr:/hr:ro
+    ports:
+      - "127.0.0.1:3007:3007"
+    restart: unless-stopped
+    # Join the lab's network so the tunnel can reach review.gilbertobi.com.
+    networks: [lab]
+
+volumes:
+  review-data:
+
+networks:
+  lab:
+    name: northwind_default
+    external: true
